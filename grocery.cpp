@@ -102,17 +102,26 @@ int main() {
 
     char saveChoice;
     while (true) {
-        std::cout << "Save receipt to 'receipt.txt'? (Y/N): ";
+        std::cout << "Save receipt to a file? (Y/N): ";
         if (!(std::cin >> saveChoice)) break;
         saveChoice = static_cast<char>(std::toupper(saveChoice));
         if (saveChoice == 'Y') {
-            std::ofstream out("receipt.txt");
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            std::string filename;
+            std::cout << "Enter filename (without extension, .txt will be added): ";
+            std::getline(std::cin, filename);
+            if (filename.empty()) {
+                std::cout << "Empty filename entered; using 'receipt'.\n";
+                filename = "receipt";
+            }
+            filename += ".txt";
+            std::ofstream out(filename);
             if (out) {
                 out << receipt.str();
                 out.close();
-                std::cout << "Saved to receipt.txt\n";
+                std::cout << "Saved to " << filename << "\n";
             } else {
-                std::cout << "Failed to write receipt.txt\n";
+                std::cout << "Failed to write " << filename << "\n";
             }
             break;
         } else if (saveChoice == 'N') {
