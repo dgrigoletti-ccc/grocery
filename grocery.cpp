@@ -6,7 +6,7 @@
 #include <vector>
 #include <fstream>
 #include <sstream>
-
+// Grocery Menu Program
 struct Item {
     std::string category;
     std::string name;
@@ -21,6 +21,7 @@ std::string category_from_code(char c) {
         case 'P': return "Produce";
         case 'C': return "Canned";
         case 'B': return "Bakery";
+        case 'D': return "Dry";
         default:  return "Unknown";
     }
 }
@@ -33,7 +34,7 @@ int main() {
 
     while (true) {
         std::cout << "\nSelect a category (or F to finish):\n";
-        std::cout << "  M - Meat\n  P - Produce\n  C - Canned\n  B - Bakery\n  F - Finish and show receipt\n";
+        std::cout << "  M - Meat\n  P - Produce\n  C - Canned\n  B - Bakery\n  D - Dry\n  F - Finish and show receipt\n";
         std::cout << "Choice: ";
         if (!(std::cin >> choice)) break;
         choice = static_cast<char>(std::toupper(choice));
@@ -41,8 +42,8 @@ int main() {
 
         if (choice == 'F') break;
 
-        if (choice != 'M' && choice != 'P' && choice != 'C' && choice != 'B') {
-            std::cout << "Invalid selection — please choose M, P, C, B, or F.\n";
+        if (choice != 'M' && choice != 'P' && choice != 'C' && choice != 'B' && choice != 'D') {
+            std::cout << "Invalid selection — please choose M, P, C, B, D, or F.\n";
             continue;
         }
 
